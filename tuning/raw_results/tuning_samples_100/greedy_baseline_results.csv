@@ -1,0 +1,7 @@
+﻿instance,category,n,greedy_profit,optimal,gap_percent,feasible,resource_usage
+WEING2,WEING benchmark,28,121880,130883,6.878662622342093,True,"[340, 498]"
+WEING8,WEING benchmark,105,620060,624319,0.6821833069312323,True,"[494, 496]"
+SMALL_1,small,50,1402,,,True,"[753, 610]"
+MEDIUM_2,medium,250,9591,,,True,"[6612, 7376]"
+LARGE_1,large,500,13852,,,True,"[8141, 8199]"
+LARGE_3,large,500,23180,,,True,"[20078, 18943]"

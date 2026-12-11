@@ -1,0 +1,11 @@
+parameter,setting,attempts,mean_gap
+Cooling rate,Cooling 0.85,7100,1.3285594668927834
+Cooling rate,Cooling 0.90,11000,1.4059707552284784
+Cooling rate,Cooling 0.95*,22500,0.9080869047238364
+Cooling rate,Cooling 0.975,45500,0.7212545525386335
+Minimum temperature ratio,Ratio 10⁻³,13500,0.9547140914367899
+Minimum temperature ratio,Ratio 10⁻⁵*,22500,0.9080869047238364
+Minimum temperature ratio,Ratio 10⁻⁷,31500,0.8707341036891892
+Iterations per temperature,Iterations 50,11250,1.3483916747445297
+Iterations per temperature,Iterations 100*,22500,0.9080869047238364
+Iterations per temperature,Iterations 200,45000,0.8173332714796785

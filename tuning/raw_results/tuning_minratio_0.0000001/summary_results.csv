@@ -1,0 +1,13 @@
+﻿instance,n,method,runs,best_profit,mean_profit,std_profit,mean_gap_percent,mean_runtime_seconds,all_runs_feasible
+WEING2,28,Greedy + ARS + Adaptive Temperature (A),10,130883,130580.9,383.5415231757834,0.23081683641114584,0.9968308200128376,True
+WEING2,28,Greedy + ARS + A + Bottleneck Swap (B),10,130883,130883,0.0,0.0,1.3113651999272407,True
+WEING8,105,Greedy + ARS + Adaptive Temperature (A),10,620060,620060,0.0,0.6821833069312323,3.0936896399594844,True
+WEING8,105,Greedy + ARS + A + Bottleneck Swap (B),10,620060,620060,0.0,0.6821833069312323,4.903755679819733,True
+SMALL_1,50,Greedy + ARS + Adaptive Temperature (A),10,1480,1461.9,15.351076690433006,,1.400301180034876,True
+SMALL_1,50,Greedy + ARS + A + Bottleneck Swap (B),10,1479,1452.3,19.310618840420418,,3.0582074297592046,True
+MEDIUM_2,250,Greedy + ARS + Adaptive Temperature (A),10,9751,9704.8,28.997317883632693,,5.77203617002815,True
+MEDIUM_2,250,Greedy + ARS + A + Bottleneck Swap (B),10,9591,9591,0.0,,8.456677639950067,True
+LARGE_1,500,Greedy + ARS + Adaptive Temperature (A),10,13852,13852,0.0,,9.597567469906062,True
+LARGE_1,500,Greedy + ARS + A + Bottleneck Swap (B),10,13852,13852,0.0,,28.017132109962404,True
+LARGE_3,500,Greedy + ARS + Adaptive Temperature (A),10,23180,23180,0.0,,14.447934000007809,True
+LARGE_3,500,Greedy + ARS + A + Bottleneck Swap (B),10,23180,23180,0.0,,20.36421916000545,True

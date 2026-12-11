@@ -1,0 +1,7 @@
+﻿instance,n,method,runs,best_profit,mean_profit,std_profit,mean_gap_percent,mean_runtime_seconds,all_runs_feasible
+WEING2,28,Greedy + ARS + A + Bottleneck Swap (B),10,130883,130785.5,308.322071866417,0.07449401373746017,0.5965341600589454,True
+WEING8,105,Greedy + ARS + A + Bottleneck Swap (B),10,620060,620060,0.0,0.6821833069312323,2.0415003900416195,True
+SMALL_1,50,Greedy + ARS + A + Bottleneck Swap (B),10,1402,1402,0.0,,1.1320702300406993,True
+MEDIUM_2,250,Greedy + ARS + A + Bottleneck Swap (B),10,9591,9591,0.0,,4.472203500196338,True
+LARGE_1,500,Greedy + ARS + A + Bottleneck Swap (B),10,13872,13855.7,7.832269431297958,,10.485769770108163,True
+LARGE_3,500,Greedy + ARS + A + Bottleneck Swap (B),10,23180,23180,0.0,,8.443937540147454,True

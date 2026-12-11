@@ -1,0 +1,123 @@
+EMU427 – PARAMETER TUNING / CALISTIRMA REHBERI
+================================================
+Bu paket mevcut grup SA kodunu (main_updated.py) AYNEN içerir.
+parameter_tuning.py yalnızca deney koşularını yürütmek, çıktı kaydetmek ve
+standart betimsel metrikleri hesaplamak için hazırlanmış yardımcı dosyadır.
+Algoritmanın tasarımına, operatörlerine ve acceptance rule'una dokunulmadı.
+Hocanın AI kuralına uygunluğunu grup olarak kontrol edin; deney tasarımı,
+sonuçların analizi, parametre seçimi ve rapor metni grubun kendi işi olmalı.
+Yardımcı dosyada kullanılan AI desteğini dürüstçe beyan edin.
+
+1. KURULUM
+ZIP'i tamamen açın. EMU427_Tuning klasörünü açın. İçinde main_updated.py,
+parameter_tuning.py, tuning_settings.json, data ve generated_instances olmalı.
+Python 3.10 veya üstü önerilir. Ek paket yüklemek gerekmiyor.
+Windows: klasörün adres çubuğuna cmd yazıp Enter'a basın.
+Mac: Terminal açın, cd yazın ve klasörü terminale sürükleyip Enter'a basın.
+Windows komutları: py -3 parameter_tuning.py ...
+Mac komutları: python3 parameter_tuning.py ...
+Aşağıdaki örneklerde Windows kullanılmıştır; Mac'te py -3 yerine python3 yazın.
+
+2. SMOKE TEST (8 koşu)
+py -3 --version
+py -3 parameter_tuning.py --stage smoke
+Çıktı: tuning_results/smoke_weing ve smoke_synthetic.
+raw_results.csv içinde matches_reference sütunundaki bütün değerler True olmalı.
+Bu test, eski sonuçlarla seed 0 için initial/best profit ve move sayaçlarını
+karşılaştırır; sürelerin aynı olması gerekmez. Uyuşmazlık varsa devam etmeden
+kontrol edin. Bu paket oluşturulurken 8/8 eşleşme doğrulanmıştır.
+
+3. İSTEĞE BAĞLI PİLOT
+py -3 parameter_tuning.py --stage pilot --dry-run
+py -3 parameter_tuning.py --stage pilot
+WEING2 ve MEDIUM_2, iki yöntem, 17 ayar, seed 90,91,92 = 204 koşu.
+Pilot final tuning sonuçlarının yerini tutmaz. Kendi cihazınızın hızını ölçmek
+ve çıktıları tanımak için kullanın. İsterseniz bu aşamayı atlayın.
+
+4. SCREEN – TEK PARAMETRE TARAMASI
+py -3 parameter_tuning.py --stage screen --dry-run
+py -3 parameter_tuning.py --stage screen --family weing
+py -3 parameter_tuning.py --stage screen --family synthetic
+WEING2, WEING8; SMALL_1, MEDIUM_2, LARGE_1, LARGE_3.
+İki yöntem: Random + Add/Remove/Swap ve Greedy + Add/Remove/Swap.
+Seed 100–109. Her parametre ayrı değiştirilir, kalanları başlangıç değerinde
+(T0=1000, alpha=.95, Tmin=.01, K=100) kalır. Başlangıç ayarı bir kez çalışır.
+17 ayar x 6 instance x 2 yöntem x 10 seed = 2040 koşu.
+WEING 680, synthetic 1360 koşu. Bütün dört yöntemi taramak isterseniz her iki
+komutta --all-methods ekleyin (4080 koşu). Önceden planı kararlaştırın.
+
+5. GRID – ALPHA x K ETKİLEŞİMİ
+Screen sonuçlarını kendiniz inceleyin. tuning_settings.json dosyasını Notepad,
+TextEdit (düz metin) veya VS Code ile açın. Her ailede grid_anchor içindeki
+T0 ve Tmin null değerlerini screen sonucuna göre kendi seçtiğiniz sayılarla
+DEĞİŞTİRİN. T0 > Tmin olmalı. grid_alpha ve grid_K listelerindeki üçer aday,
+varsayılan olarak .85/.90/.95 ve 50/100/200; bunları screen'e göre gerekirse
+üç uygun adayla değiştirin. JSON sözdizimini (virgül/tırnak) koruyun.
+py -3 parameter_tuning.py --stage grid --dry-run
+py -3 parameter_tuning.py --stage grid --family weing
+py -3 parameter_tuning.py --stage grid --family synthetic
+3 x 3 = 9 ayar; 6 instance x 2 yöntem x 10 seed = 1080 koşu.
+Seed 100–109 aynı tutulur. Bu aşama için screen'den gelen T0 ve Tmin sabittir.
+Grid sonuçlarından seçilecek parametreleri kendiniz belirleyin.
+
+6. CONFIRM – YENİ SEED'LERDE DOĞRULAMA
+Her aile için tuning_settings.json içindeki candidate alanının dört null
+sayısını kendi seçtiğiniz T0, alpha, Tmin ve K değerleri ile doldurun.
+Aynı sayısal ayarı iki ailede kullanmak isterseniz aynı değerleri yazın.
+Aileye özel ayar kullanılırsa raporda bunu belirtin; aynı instance'daki dört
+metot aynı parametreleri kullanmalı.
+py -3 parameter_tuning.py --stage confirm --dry-run
+py -3 parameter_tuning.py --stage confirm
+6 instance, 4 yöntem, 10 yeni seed (200–209), baseline ve candidate.
+Candidate baseline'dan farklıysa 480 koşu; aynıysa yinelenen ayar atlanır.
+Bu aşamada sonuçları kendi grubunuz değerlendirmeli. Final karar otomatik değil.
+
+7. HOLDOUT – DİĞER KİŞİ İÇİN OPSİYONEL
+py -3 parameter_tuning.py --stage holdout --dry-run
+py -3 parameter_tuning.py --stage holdout
+Tuning'de kullanılmayan 14 instance, 4 yöntem, seed 300–309 = 560 koşu.
+Bu aşamayı final parametre seçimi tamamlanmadan çalıştırmayın.
+Bütün 20 instance zaten önceki baseline çalışmasında görülmüştür; holdout
+ayrımı yalnızca bundan sonraki tuning kararlarını sınırlar. Tam bağımsız,
+daha önce hiç görülmemiş veri olduğunu iddia etmeyin. Deniz ile final test
+protokolünü birleştirin, gereksiz çift deney yapmayın.
+
+8. ÇIKTILAR VE YARIDA DURDURMA
+Her aşama ve aile ayrı klasörde: tuning_results/screen_weing vb.
+experiment_plan.csv: koşulacak her satır, seed, teorik move sayısı.
+raw_results.csv: gerçek koşu sonuçları, süre, seed, parametreler, feasibility,
+move sayaçları, bulunan binary çözüm, kaynak kullanımı, sabit bütçe checkpoint'leri.
+summary_results.csv: instance + method + setting düzeyinde best/mean/std,
+mean gap, greedy baseline'a göre ortalama kazanç, süre, move ve acceptance oranı.
+manifest.json: deney planı, Python/OS, kod ve veri SHA256 kayıtları.
+Ctrl+C ile durdurabilirsiniz; tamamlanmış satırlar yazılır, özet dosyası oluşur.
+Aynı komutla, aynı dosya/ayar/ortamda devam edebilirsiniz. Farklı ayarları eski
+çıktıyla karıştırmamak için yeni --tag _v2 kullanın. Aynı çıktı klasörüne aynı
+anda iki terminalden yazmayın. Eski proje results/ klasörünü değiştirmez.
+
+9. TABLOLARI OKUMA
+WEING: mean_gap_percent düşük daha iyi (bilinen optimum).
+Synthetic: optimum yok; gap boş bırakılır. mean_gain_vs_greedy_percent yüksek
+daha iyi. Negatif sonuç greedy'den düşük kâr demektir; optimality gap değildir.
+Farklı instance'ların mutlak profit sayılarını ortalama almayın. Aileye göre
+ayrı, instance bazında karşılaştırın. Std. dev. sample standard deviation'dır.
+Screen'de factor=baseline satırı dört parametre tablosunun ortak referansıdır.
+Grid'de alpha ve K sütunları heatmap eksenleridir. Her instance/method için
+ayrı pivot yapılabilir. WEING'de mean gap; synthetic'te greedy gain kullanın.
+Neighbour attempts eşit değildir: cooling rate/K/sıcaklık değiştiğinde toplam
+çalışma değişir. mean_total_moves ve mean_runtime_seconds mutlaka değerlendirilsin.
+mean_best_at_4000 vb. sütunları yalnızca aynı deneme bütçesine gerçekten ulaşan
+koşularda eşit computational effort kıyası için kullanılabilir. runs_at_4000
+10 değilse bütün 10 koşunun ortalaması değildir; eksik checkpoint'i sıfır saymayın.
+Bu yardımcı dosya final parametreyi seçmez, grafik/rapor yorumu üretmez.
+
+10. KISA TESLİM NOTU
+Tuning için yalnızca 6 instance kullanılması, testte diğer 14'ün ayrılması,
+2 yöntemin taranması ve 4 yöntemin doğrulanması önerilen deney planıdır;
+hocanın birebir zorunlu tuttuğu tasarım değildir. Grup onayıyla sabitleyin.
+Dantas ve Cáceres [6] (2018) 250/500/1000, n/2,n,2n ve .75/.85/.95
+parametrelerini denemiştir; Park ve Kim [23] (1998) parametre etkileşimlerinin
+önemine dikkat çeker. Burada kullanılan tüm adaylar literatürden aynen alınmış
+değildir. Synthetic düşük T0 adayları veri ölçeği göz önüne alınarak önerilmiştir.
+Her instance'ın 10 koşusu bitmeden final tabloya koymayın. Ham verileri ve
+kullanılan ayar dosyasının kopyasını GitHub için saklayın.

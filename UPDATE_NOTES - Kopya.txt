@@ -1,0 +1,9 @@
+Package update notes
+====================
+1. Updated README.md to describe verified synthetic optima, the included experiment folders, and reproducibility commands.
+2. Populated the 12 verified synthetic optimum values in generated_instances/*.json.
+3. Updated generate_instances.py so regenerating the deterministic instances preserves those verified optimum values.
+4. Recalculated synthetic optimality gaps in results_P5 and results_P10 raw, summary, and greedy-baseline CSV files.
+5. Added the synthetic optimum verification CSV to verification/ and the result folders; corrected verification notes so they refer only to files that exist.
+6. Removed __pycache__ bytecode files.
+7. Did not alter the original SA profits, runtimes, or convergence traces.

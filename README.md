@@ -33,7 +33,7 @@ The repository includes the main experiment implementation, benchmark and synthe
 ### Main files and folders
 
 - `main.py`: Main Simulated Annealing implementation used for the six experiment configurations and the final experiment workflow.
-- `EMU427_Heuristic_Implementation_3.py`: A separate, earlier standalone implementation shared by a team member. It contains WEING data-reading, solution feasibility and objective calculations, randomized initial-solution construction, Add/Remove and Add/Remove/Swap neighborhoods, a basic Simulated Annealing implementation, and preliminary experiment/greedy routines. It is retained as a supplementary implementation reference; use `main.py` for the project's main experiments and reported configurations.
+- `computational_study_part.py`: A separate, earlier standalone implementation shared by a team member. It contains WEING data-reading, solution feasibility and objective calculations, randomized initial-solution construction, Add/Remove and Add/Remove/Swap neighborhoods, a basic Simulated Annealing implementation, and preliminary experiment/greedy routines. It is retained as a supplementary implementation reference; use `main.py` for the project's main experiments and reported configurations.
 - `data/mknap2.txt`: Source file for the WEING benchmark instances (WEING1–WEING8).
 - `generated_instances/`: Twelve deterministic synthetic 2D-MKP instances: SMALL_1–4, MEDIUM_1–4, and LARGE_1–4.
 - `generate_instances.py`: Generates the synthetic instances using fixed seeds 1001–1012 and the project's defined tightness settings.

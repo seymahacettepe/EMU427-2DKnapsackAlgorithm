@@ -22,6 +22,7 @@ The repository includes the main experiment implementation, benchmark and synthe
 ├── generate_instances.py
 ├── interaction_data.xlsx
 ├── main.py
+├── analysis_kisi3.py
 ├── README.md
 ├── sensitivity_data.xlsx
 ├── tests.py
@@ -44,18 +45,20 @@ The repository includes the main experiment implementation, benchmark and synthe
 - `sensitivity_data.xlsx` and `interaction_data.xlsx`: Spreadsheet data files for parameter sensitivity and interaction analyses.
 - `UPDATE_NOTES.txt`: Project update notes.
 - `wilcoxon_analysis.py`: Reproducible paired Wilcoxon signed-rank analysis comparing the P=5 and P=10 raw experiment results.
+- `analysis_kisi3.py`: Reproduces the Section 5.3 tables, statistical tests, and figures from the original `results_final/` experiment outputs. It does not rerun Simulated Annealing.
 
 ## Requirements
 
 - Python 3.10 or later for the main project and tests.
 - The main SA implementation and `tests.py` use the Python standard library.
-- `pandas` and `scipy` are required only for `wilcoxon_analysis.py`.
+- `pandas` and `scipy` are required for `wilcoxon_analysis.py`.
+- `numpy`, `pandas`, `matplotlib`, `scipy`, and `statsmodels` are required for `analysis_kisi3.py`.
 - SciPy is also required if the synthetic optimality verification is independently rerun.
 
-Install the packages needed for the Wilcoxon analysis:
+Install the packages needed for both analysis scripts:
 
 ```bash
-python -m pip install pandas scipy
+python -m pip install numpy pandas matplotlib scipy statsmodels
 ```
 
 ## Generate synthetic instances
@@ -159,6 +162,40 @@ The script matches observations by `instance` and `seed` and checks that the two
 The instance-level analysis should be treated as the primary inferential comparison because the ten runs within an instance are repeated runs on the same benchmark instance. The run-level analysis is supplementary. A p-value below 0.05 indicates a statistically significant difference at the 5% level; a p-value at or above 0.05 means that the test did not detect a statistically significant difference. It does not establish that the two settings are equivalent.
 
 The script requires `pandas` and `scipy`. It does not modify the original experiment CSV files.
+
+## Reproduce Section 5.3 analysis
+
+The script `analysis_kisi3.py` regenerates the tables, paired statistical tests, and figures used in Section 5.3 and the corresponding appendix. It analyses the existing experiment results only; **it does not rerun Simulated Annealing**.
+
+Run the script from the repository root:
+
+```bash
+python analysis_kisi3.py
+```
+
+The script requires the following files in their standard locations:
+
+- `results_final/raw_results.csv`
+- `results_final/summary_results.csv`
+- `results_final/greedy_baseline_results.csv`
+- `results_final/convergence_results.csv`
+- The twelve JSON instance files in `generated_instances/` (used to calculate tightness ratios for the tightness analysis).
+
+The script expects the original experiment structure: six configurations across 20 instances and 10 seeds (1,200 runs). It checks that all six configurations are present and issues a warning if the number of instances or runs differs from the expected values.
+
+All generated files are saved automatically in `analysis_outputs/`:
+
+- `Table_12_Group_Gaps.csv`: mean optimality gaps by instance group.
+- `Table_13_Overall_Performance.csv`: overall performance metrics for the six configurations and greedy baseline.
+- `Table_14_Wilcoxon_Holm.csv`: paired Wilcoxon signed-rank tests with Holm-adjusted p-values.
+- `Appendix_A1_Per_Instance.csv`: per-instance results for each configuration and the greedy baseline.
+- `Figure_5_Instance_Gaps.png`: mean gaps by instance.
+- `Figure_6_Selected_Convergence.png`: convergence curves for selected instances.
+- `Figure_7_Tightness_Gap.png`: tightness ratio versus mean gap for generated instances.
+- `Figure_A1_All_Instance_Convergence.png`: convergence curves for all 20 instances.
+- `Tightness_Spearman_Correlations.csv`: Spearman correlation results for tightness and optimality gap.
+
+The script also prints the main tables and statistical results to the console. It does not modify the original files in `results_final/` or `generated_instances/`.
 
 ## Optimality verification and optimality gaps
 
